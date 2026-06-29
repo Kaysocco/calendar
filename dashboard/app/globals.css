@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Forced dark theme — this is an always-on dashboard, no light mode. */
+:root {
+  --bg: #0a0c0a;
+  --border: #232a24;
+  --text: #e7ece8;
+  --muted: #8a948c;
+  --accent: #3ddc84;     /* neon green, matches the video aesthetic */
+  --accent-dim: #1c7a47;
+  --danger: #f4624b;
+  --warn: #e8b341;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable building blocks (kept small; Tailwind handles the rest). */
+.panel {
+  background: linear-gradient(180deg, rgba(20, 24, 21, 0.5), rgba(14, 17, 15, 0.5));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: #161b17;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, filter 0.15s;
+}
+.btn:hover {
+  border-color: var(--accent-dim);
+}
+.btn-accent {
+  background: var(--accent);
+  color: #04130a;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.btn-accent:hover {
+  filter: brightness(1.08);
+}
+.btn-danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.input,
+.select,
+.textarea {
+  background: #0e120f;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text);
+  width: 100%;
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent-dim);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.stat {
+  font-variant-numeric: tabular-nums;
+}
